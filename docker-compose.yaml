@@ -1,0 +1,20 @@
+services:
+  postgres:
+    container_name: relational-databases-with-spring-data-postgres
+    image: postgres:alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - ${DB_POSTGRES_HOST_PORT}:${DB_POSTGRES_CONTAINER_PORT}
+  mysql:
+    container_name: relational-databases-with-spring-data-mysql
+    image: mysql:lts
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+     - ${DB_MYSQL_HOST_PORT}:${DB_MYSQL_CONTAINER_PORT}
